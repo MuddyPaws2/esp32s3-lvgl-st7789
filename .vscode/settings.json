@@ -5,13 +5,15 @@
     "board/esp32s3-builtin.cfg"
   ],
   "idf.customExtraVars": {
-    "CMake": "C:\\Users\\John\\.espressif\\tools\\cmake\\4.0.3\\bin",
+    "IDF_CCACHE_ENABLE": "1",
+    "CMake": "C:\\Espressif\\tools\\cmake\\4.0.3\\bin",
     "IDF_TARGET": "esp32s3"
   },
-  "clangd.path": "C:\\Espressif\\tools\\esp-clang\\esp-20.1.1_20250829\\esp-clang\\bin\\clangd.exe",
+  "clangd.path": "C:\\Espressif\\tools\\esp-clangd\\esp-21.1.3_20260408\\esp-clangd\\bin\\clangd.exe",
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=d:\\esp32s3-lvgl-st7789\\build"
-  ]
+    "--compile-commands-dir=d:\\Project\\esp32s3-lvgl-st7789\\build"
+  ],
+  "idf.flashType": "JTAG"
 }

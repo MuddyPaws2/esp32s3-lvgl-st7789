@@ -2,7 +2,7 @@
 # https://docs.espressif.com/projects/esp-idf/en/latest/api-guides/build-system.html
 # The following five lines of boilerplate have to be in your project's
 # CMakeLists in this exact order for cmake to work correctly
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 4.0)
 
 # Make sure sdkconfig is created in the build folder
 set(SDKCONFIG "${CMAKE_BINARY_DIR}/sdkconfig")
@@ -15,6 +15,11 @@ set(COMPONENTS bootloader esptool_py main)
 #LVGL custom config file setup
 idf_build_set_property(COMPILE_OPTIONS "-DLV_CONF_INCLUDE_SIMPLE=1" APPEND)
 idf_build_set_property(COMPILE_OPTIONS "-I../main" APPEND)
+
+#LVGL v8 submodule triggers GCC15's deprecated-enum-enum-conversion warning (C++ enum | enum);
+#third-party code can't be patched here, so demote it to a warning instead of an error
+idf_build_set_property(COMPILE_OPTIONS "-Wno-error=deprecated-enum-enum-conversion" APPEND)
+idf_build_set_property(COMPILE_OPTIONS "-fdiagnostics-color=always" APPEND)
 
 project(ESP32S3-DISP-SDSPI)
 
